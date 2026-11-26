@@ -281,8 +281,9 @@ function printBaseLayout(player, tileToFillWith)
     -- Accumulators
     -- if entity accumulator-mmz is available set entity_name to that else keep as accumulator
     local entity_name = "accumulator"
-    if player.force.recipes["accumulator-mmz"].enabled then
-        entity_name = "accumulator-mmz"   
+    local accumulator_recipe = player.force.recipes["accumulator-mmz"]
+    if accumulator_recipe ~= nil and accumulator_recipe.enabled then
+        entity_name = "accumulator-mmz"
     end
 
     for i = 0, 24 do

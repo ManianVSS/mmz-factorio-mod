@@ -311,7 +311,7 @@ function createInitialEntity(player, entity_name, x, y)
         amount = 1,
         position = {x, y}
     })
-    initial_entity.minable = false
+    initial_entity.minable_flag = false
     initial_entity.destructible = false
     return initial_entity
 end
@@ -412,7 +412,7 @@ function mmzPrint(player, tileToFillWith)
     --     amount = 1,
     --     position = {player.position.x, player.position.y}
     -- })
-    -- initial_playerPort.minable = false
+    -- initial_playerPort.minable_flag = false
     -- initial_playerPort.destructible = false
 end
 
@@ -508,7 +508,7 @@ function createInitialChest(player, xpos, ypos)
         amount = 1,
         position = {xpos, ypos}
     })
-    initial_chest.minable = false
+    initial_chest.minable_flag = false
     initial_chest.destructible = false
     table.insert(storage["initial_chests"], initial_chest)
     return initial_chest
@@ -544,7 +544,8 @@ function printBaseLayout(player, tileToFillWith)
     -- if entity solar-panel-mmz is available set entity_name to that else keep as solar-panel
     local entity_name = "solar-panel"
     -- If solar-panel-mmz recipe exits
-    if player.force.recipes["solar-panel-mmz"].enabled then
+    local solar_panel_recipe = player.force.recipes["solar-panel-mmz"]
+    if solar_panel_recipe ~= nil and solar_panel_recipe.enabled then
         entity_name = "solar-panel-mmz"
     end
     
@@ -560,8 +561,9 @@ function printBaseLayout(player, tileToFillWith)
     -- Accumulators
     -- if entity accumulator-mmz is available set entity_name to that else keep as accumulator
     local entity_name = "accumulator"
-    if player.force.recipes["accumulator-mmz"].enabled then
-        entity_name = "accumulator-mmz"   
+    local accumulator_recipe = player.force.recipes["accumulator-mmz"]
+    if accumulator_recipe ~= nil and accumulator_recipe.enabled then
+        entity_name = "accumulator-mmz"
     end
 
     for i = 0, 24 do
@@ -624,7 +626,7 @@ function printBaseLayout(player, tileToFillWith)
             cur_dir_index = cur_dir_index + 1
             if init_belt ~= nil then
                 -- init_belt.direction=dirs[cur_dir_index]
-                init_belt.minable = false
+                init_belt.minable_flag = false
                 init_belt.rotatable = false
                 init_belt.destructible = false
             end

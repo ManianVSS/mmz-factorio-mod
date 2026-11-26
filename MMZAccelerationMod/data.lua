@@ -630,14 +630,14 @@ data:extend({new_recipe_2})
 data.raw["locomotive"]["locomotive"].max_speed =
     data.raw["locomotive"]["locomotive"].max_speed * 3
 -- Increas max speed of cargo-wagon by 3 times
-data.raw["cargo-wagon"]["cargo-wagon"].max_speed =
-    data.raw["cargo-wagon"]["cargo-wagon"].max_speed * 3
--- Increase max speed of fluid-wagon by 3 times
-data.raw["fluid-wagon"]["fluid-wagon"].max_speed =
-    data.raw["fluid-wagon"]["fluid-wagon"].max_speed * 3
--- Increase max speed of artillery-wagon by 3 times
-data.raw["artillery-wagon"]["artillery-wagon"].max_speed =
-    data.raw["artillery-wagon"]["artillery-wagon"].max_speed * 3
+-- data.raw["cargo-wagon"]["cargo-wagon"].max_speed =
+--     data.raw["cargo-wagon"]["cargo-wagon"].max_speed * 3
+-- -- Increase max speed of fluid-wagon by 3 times
+-- data.raw["fluid-wagon"]["fluid-wagon"].max_speed =
+--     data.raw["fluid-wagon"]["fluid-wagon"].max_speed * 3
+-- -- Increase max speed of artillery-wagon by 3 times
+-- data.raw["artillery-wagon"]["artillery-wagon"].max_speed =
+--     data.raw["artillery-wagon"]["artillery-wagon"].max_speed * 3
 
 -- Increase the breaking force of locomotive by 3 times
 data.raw["locomotive"]["locomotive"].braking_force =
